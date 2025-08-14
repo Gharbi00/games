@@ -1,0 +1,60 @@
+# Node.js
+node_modules/
+.angular
+npm-debug.log
+yarn-error.log
+
+# Angular cache
+.cache/
+
+# IDE and Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+.DS_Store
+
+# Build artifacts
+dist/
+.tmp/
+.out/
+.angular/
+
+# Dependency directories
+jspm_packages/
+
+# Test results
+coverage/
+karma-coverage/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Local development overrides
+src/environments/environment.ts
+src/environments/environment.prod.ts
+
+# MacOS
+._*
+
+# Logs
+logs/
+*.log
+
+# Package lock
+package-lock.json
+yarn.lock
+
+# Optional (if using Firebase)
+.firebase/
+
+# Optional (if using Jest)
+jest.config.js

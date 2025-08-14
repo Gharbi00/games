@@ -1,0 +1,319 @@
+{
+  "level_1": {
+    "waves": [
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "green" }
+    ]
+  },
+  "level_2": {
+    "waves": [
+      { "delay": 3000, "monster": "green" },
+      { "delay": 2000, "monster": "green" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 2000, "monster": "green" },
+      { "delay": 3000, "monster": "green" }
+    ]
+  },
+  "level_3": {
+    "waves": [
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "brown_slime" }
+    ]
+  },
+  "level_4": {
+    "waves": [
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 1000, "monster": "green" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 1000, "monster": "green" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 2000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 2000, "monster": "brown_slime" }
+    ]
+  },
+  "level_5": {
+    "waves": [
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 1000, "monster": "green" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 1000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 2000, "monster": "brown_slime" },
+      { "delay": 4000, "monster": "yellow_flyer" }
+    ]
+  },
+  "level_6": {
+    "waves": [
+      { "delay": 3000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 1000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 1000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 4000, "monster": "yellow_flyer" },
+      { "delay": 1000, "monster": "brown_slime" },
+      { "delay": 1000, "monster": "yellow_flyer" }
+    ]
+  },
+  "level_7": {
+    "waves": [
+      { "delay": 3000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 4000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 6000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 4000, "monster": "brown_slime" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 4000, "monster": "yellow_flyer" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 4000, "monster": "yellow_flyer" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 1000, "monster": "green" },
+      { "delay": 1000, "monster": "brown_slime" }
+    ]
+  },
+  "level_8": {
+    "waves": [
+      { "delay": 3000, "monster": "yellow_jumpy" },
+      { "delay": 1000, "monster": "green" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 2000, "monster": "green" },
+      { "delay": 2000, "monster": "brown_slime" },
+      { "delay": 4000, "monster": "brown_slime" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 3000, "monster": "yellow_jumpy" }
+    ]
+  },
+  "level_9": {
+    "waves": [
+      { "delay": 3000, "monster": "green" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 4000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 3000, "monster": "green" },
+      { "delay": 2000, "monster": "green" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 3000, "monster": "brown_slime" }
+    ]
+  },
+  "level_10": {
+    "waves": [
+      { "delay": 3000, "monster": "green" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 1000, "monster": "green" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 3000, "monster": "yellow_flyer" },
+      { "delay": 1000, "monster": "brown_slime" },
+      { "delay": 2000, "monster": "brown_slime" },
+      { "delay": 5000, "monster": "yellow_jumpy" },
+      { "delay": 7000, "monster": "green" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 1000, "monster": "green" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 3000, "monster": "yellow_flyer" },
+      { "delay": 1000, "monster": "brown_slime" },
+      { "delay": 2000, "monster": "brown_slime" },
+      { "delay": 5000, "monster": "yellow_jumpy" }
+    ]
+  },
+  "level_11": {
+    "waves": [
+      { "delay": 3000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 1000, "monster": "green" },
+      { "delay": 2000, "monster": "green" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 2000, "monster": "brown_slime" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 3000, "monster": "yellow_flyer" },
+      { "delay": 4000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 1000, "monster": "green_dragon" }
+    ]
+  },
+  "level_12": {
+    "waves": [
+      { "delay": 3000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "green_dragon" }
+    ]
+  },
+  "level_13": {
+    "waves": [
+      { "delay": 3000, "monster": "orange" },
+      { "delay": 1000, "monster": "green_dragon" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 1000, "monster": "green_dragon" },
+      { "delay": 3000, "monster": "yellow_jumpy" },
+      { "delay": 1000, "monster": "green" },
+      { "delay": 3000, "monster": "orange" },
+      { "delay": 1000, "monster": "green_dragon" },
+      { "delay": 3000, "monster": "brown_slime" },
+      { "delay": 1000, "monster": "green_dragon" },
+      { "delay": 4000, "monster": "yellow_jumpy" },
+      { "delay": 1000, "monster": "green" },
+      { "delay": 3000, "monster": "orange" },
+      { "delay": 4000, "monster": "orange" },
+      { "delay": 4000, "monster": "orange" }
+    ]
+  },
+  "level_14": {
+    "waves": [
+      { "delay": 3000, "monster": "orange" },
+      { "delay": 2000, "monster": "orange" },
+      { "delay": 2000, "monster": "orange" },
+      { "delay": 3000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "orange" },
+      { "delay": 2000, "monster": "orange" },
+      { "delay": 3000, "monster": "orange" },
+      { "delay": 3000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "orange" },
+      { "delay": 3000, "monster": "orange" },
+      { "delay": 3000, "monster": "orange" },
+      { "delay": 1000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "orange" }
+    ]
+  },
+  "level_15": {
+    "waves": [
+      { "delay": 1000, "monster": "worm" },
+      { "delay": 1000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "green" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 3000, "monster": "worm" },
+      { "delay": 3000, "monster": "orange" },
+      { "delay": 3000, "monster": "worm" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 2000, "monster": "green" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "worm" },
+      { "delay": 3000, "monster": "orange" }
+    ]
+  },
+  "level_16": {
+    "waves": [
+      { "delay": 1000, "monster": "worm" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 1000, "monster": "green" },
+      { "delay": 2000, "monster": "yellow_jumpy" },
+      { "delay": 2000, "monster": "yellow_flyer" },
+      { "delay": 4000, "monster": "yellow_flyer" },
+      { "delay": 1000, "monster": "worm" },
+      { "delay": 2000, "monster": "brown_slime" },
+      { "delay": 5000, "monster": "yellow_jumpy" },
+      { "delay": 7000, "monster": "green" },
+      { "delay": 3000, "monster": "yellow_jumpy" },
+      { "delay": 4000, "monster": "orange" },
+      { "delay": 3000, "monster": "yellow_jumpy" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 3000, "monster": "yellow_flyer" },
+      { "delay": 2000, "monster": "brown_slime" },
+      { "delay": 2000, "monster": "worm" },
+      { "delay": 5000, "monster": "yellow_jumpy" }
+    ]
+  },
+  "level_17": {
+    "waves": [
+      { "delay": 1000, "monster": "worm" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 4000, "monster": "worm" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 4000, "monster": "worm" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 4000, "monster": "worm" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 4000, "monster": "worm" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 4000, "monster": "worm" },
+      { "delay": 2000, "monster": "green_dragon" },
+      { "delay": 4000, "monster": "worm" },
+      { "delay": 2000, "monster": "green_dragon" }
+    ]
+  },
+  "level_18": {
+    "waves": [
+      { "delay": 1000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 8000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 8000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 8000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" },
+      { "delay": 3000, "monster": "skull" }
+    ]
+  }
+}
