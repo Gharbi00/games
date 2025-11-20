@@ -1,0 +1,31 @@
+    :host {
+
+      background-image: url('/jewel-block/img/cover.png');
+
+    }
+    
+    .font-preload {
+      font-family: 'LilitaOne';
+      position: absolute;
+      left: -1000px;
+      visibility: hidden;
+    }
+    
+    :host, #game_content {
+      overflow: hidden;
+      touch-action: none;
+      -ms-touch-action: none;
+    }
+    
+    canvas {
+      touch-action-delay: none;
+      touch-action: none;
+      -ms-touch-action: none;
+    }
+    
+    @font-face {
+      font-family: 'LilitaOne';
+      font-style: normal;
+      font-weight: 400;
+      src: url('/jewel-block/font/LilitaOne.ttf') format('truetype');
+    }

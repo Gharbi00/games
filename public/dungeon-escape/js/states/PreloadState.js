@@ -23,7 +23,7 @@ var PreloadState = {
         game.load.spritesheet('coin', 'dungeon-escape/assets/images/game/coin_strip_64x64.png', 64, 64);
         game.load.image('background', 'dungeon-escape/assets/images/game/background.png');
         game.load.image('gameover', 'dungeon-escape/assets/images/game/gameover0.png');
-        game.load.image('gamestart', 'dungeon-escape/assets/images/game/game-start.png');
+        game.load.image('gamestart', 'dungeon-escape/assets/images/game/gamestart.png');
         
         // load fonts
         game.load.bitmapFont('roundsBlack28', 'dungeon-escape/assets/fonts/rounds_black_28_0.png', 'dungeon-escape/assets/fonts/rounds_black_28.xml');

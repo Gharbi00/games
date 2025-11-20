@@ -9,6 +9,9 @@ import { BirdsWar } from './birds-war/birds-war';
 import { Tower } from './tower/tower';
 import { InfurBirds } from './infur-birds/infur-birds';
 import { DropIt } from './drop-it/drop-it';
+import { DropMerge } from './drop-merge/drop-merge';
+import { Jewel } from './jewel/jewel';
+import { Onet } from './onet/onet';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/menu', pathMatch: 'full' },
@@ -21,4 +24,7 @@ export const routes: Routes = [
     { path: 'tower', component: Tower },
     { path: 'infur-birds', component: InfurBirds },
     { path: 'drop-it', component: DropIt },
+    { path: 'drop-merge', component: DropMerge },
+    { path: 'jewel', component: Jewel },
+    { path: 'onet', component: Onet },
 ];

@@ -62,11 +62,11 @@ var PreloadState = {
         game.load.json('monsterData', 'crunchy-monsters/assets/data/monsters.json');
 
         // load audio
-        game.load.audio('sndHit', ['crunchy-monsters/assets/sounds/hit.mp', 'crunchy-monsters/assets/sounds/hit.og']);
-        game.load.audio('sndShot', ['crunchy-monsters/assets/sounds/shot.mp', 'crunchy-monsters/assets/sounds/shot.og']);
-        game.load.audio('sndPop', ['crunchy-monsters/assets/sounds/pop.mp', 'crunchy-monsters/assets/sounds/pop.og']);
+        game.load.audio('sndHit', ['crunchy-monsters/assets/sounds/hit.mp3', 'crunchy-monsters/assets/sounds/hit.ogg']);
+        game.load.audio('sndShot', ['crunchy-monsters/assets/sounds/shot.mp3', 'crunchy-monsters/assets/sounds/shot.ogg']);
+        game.load.audio('sndPop', ['crunchy-monsters/assets/sounds/pop.mp3', 'crunchy-monsters/assets/sounds/pop.ogg']);
 
-        game.load.audio('musicOst', ['crunchy-monsters/assets/music/ost.mp', 'crunchy-monsters/assets/music/ost.og']);
+        game.load.audio('musicOst', ['crunchy-monsters/assets/music/ost.mp3', 'crunchy-monsters/assets/music/ost.ogg']);
     },
 
     create: function () {

@@ -748,7 +748,7 @@ function showStartScreen() {
 
     const gameOverScreen = game.add.image(game.world.width / 2, game.world.height / 2 + screenOffsetY, 'gamestart');
     gameOverScreen.anchor.setTo(0.5);
-    gameOverScreen.scale.setTo(0.6, 0.6);
+/*     gameOverScreen.scale.setTo(0.6, 0.6); */
     gameOverGroup.add(gameOverScreen);
 
 

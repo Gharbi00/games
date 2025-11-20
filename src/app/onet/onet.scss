@@ -1,0 +1,27 @@
+@font-face {
+  font-family: 'arco';
+  src: url('/onet-cartoon/font/arco.ttf') format('truetype');
+}
+
+* {
+  padding: 0;
+  margin: 0;
+}
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: url('/onet-cartoon/images/cover.png');
+  overflow: hidden;
+}
+
+canvas {
+  touch-action: none;
+  -ms-touch-action: none;
+}
+
+#game-content {
+  width: 100%;
+  height: 100%;
+}
