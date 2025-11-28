@@ -17,13 +17,13 @@ export class KnifeGameComponent implements OnInit {
 
   loadScripts() {
     const scripts = [
-      'knife-game/scripts/phaser.min.js',
-      'knife-game/scripts/lib.js',
-      'knife-game/scripts/global.js',
-      'knife-game/scripts/boot.js',
-      'knife-game/scripts/preload.js',
-      'knife-game/scripts/menu.js',
-      'knife-game/scripts/game.js'
+      'assets/knife/scripts/phaser.min.js',
+      'assets/knife/scripts/lib.js',
+      'assets/knife/scripts/global.js',
+      'assets/knife/scripts/boot.js',
+      'assets/knife/scripts/preload.js',
+      'assets/knife/scripts/menu.js',
+      'assets/knife/scripts/game.js'
     ];
 
     for (let src of scripts) {

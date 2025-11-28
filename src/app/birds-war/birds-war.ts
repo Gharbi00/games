@@ -21,13 +21,13 @@ export class BirdsWar implements OnInit, OnDestroy {
 
   loadScripts() {
     const scripts = [
-      'birds-war/game/js/phaser.min.js',
-      'birds-war/game/js/util.js',
-      'birds-war/game/js/states/BootState.js',
-      'birds-war/game/js/states/PreloadState.js',
-      'birds-war/game/js/states/MainMenuState.js',
-      'birds-war/game/js/states/GameState.js',
-      'birds-war/game/js/main.js'
+      'assets/birds-war/game/js/phaser.min.js',
+      'assets/birds-war/game/js/util.js',
+      'assets/birds-war/game/js/states/BootState.js',
+      'assets/birds-war/game/js/states/PreloadState.js',
+      'assets/birds-war/game/js/states/MainMenuState.js',
+      'assets/birds-war/game/js/states/GameState.js',
+      'assets/birds-war/game/js/main.js'
     ];
 
     scripts.forEach(src => {

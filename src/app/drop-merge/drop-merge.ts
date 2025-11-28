@@ -9,11 +9,11 @@ import { Component, OnInit } from '@angular/core';
 export class DropMerge implements OnInit {
 
   ngOnInit(): void {
-    this.loadScript('drop-merge/scripts/phaser.min.js')
-      .then(() => this.loadScript('drop-merge/scripts/boot.js'))
-      .then(() => this.loadScript('drop-merge/scripts/preload.js'))
-      .then(() => this.loadScript('drop-merge/scripts/menu.js'))
-      .then(() => this.loadScript('drop-merge/scripts/game.js'));
+    this.loadScript('assets/drop-merge/scripts/phaser.min.js')
+      .then(() => this.loadScript('assets/drop-merge/scripts/boot.js'))
+      .then(() => this.loadScript('assets/drop-merge/scripts/preload.js'))
+      .then(() => this.loadScript('assets/drop-merge/scripts/menu.js'))
+      .then(() => this.loadScript('assets/drop-merge/scripts/game.js'));
   }
 
   private loadScript(src: string): Promise<void> {

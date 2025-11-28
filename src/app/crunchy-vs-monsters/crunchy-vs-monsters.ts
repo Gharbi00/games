@@ -13,14 +13,14 @@ export class CrunchyVsMonstersComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     const scriptUrls = [
-      'crunchy-monsters/js/phaser.min.js',
-      'crunchy-monsters/js/util.js',
-      'crunchy-monsters/js/states/BootState.js',
-      'crunchy-monsters/js/states/PreloadState.js',
-      'crunchy-monsters/js/states/MainMenuState.js',
-      'crunchy-monsters/js/states/LevelSelectState.js',
-      'crunchy-monsters/js/states/GameState.js',
-      'crunchy-monsters/js/main.js'
+      'assets/crunchy-monsters/js/phaser.min.js',
+      'assets/crunchy-monsters/js/util.js',
+      'assets/crunchy-monsters/js/states/BootState.js',
+      'assets/crunchy-monsters/js/states/PreloadState.js',
+      'assets/crunchy-monsters/js/states/MainMenuState.js',
+      'assets/crunchy-monsters/js/states/LevelSelectState.js',
+      'assets/crunchy-monsters/js/states/GameState.js',
+      'assets/crunchy-monsters/js/main.js'
     ];
 
     this.loadScriptsSequentially(scriptUrls);

@@ -36,13 +36,13 @@ export class Jewel implements OnInit, OnDestroy {
 
   loadScripts() {
     const scripts = [
-      'jewel-block/scripts/phaser.min.js',
-      'jewel-block/scripts/lib.js',
-      'jewel-block/scripts/global.js',
-      'jewel-block/scripts/boot.js',
-      'jewel-block/scripts/preload.js',
-      'jewel-block/scripts/menu.js',
-      'jewel-block/scripts/game.js'
+      'assets/jewel-block/scripts/phaser.min.js',
+      'assets/jewel-block/scripts/lib.js',
+      'assets/jewel-block/scripts/global.js',
+      'assets/jewel-block/scripts/boot.js',
+      'assets/jewel-block/scripts/preload.js',
+      'assets/jewel-block/scripts/menu.js',
+      'assets/jewel-block/scripts/game.js'
     ];
 
     for (let src of scripts) {
@@ -67,13 +67,13 @@ export class Jewel implements OnInit, OnDestroy {
 
     // Remove any scripts we added
     const scripts = [
-      'jewel-block/scripts/phaser.min.js',
-      'jewel-block/scripts/lib.js',
-      'jewel-block/scripts/global.js',
-      'jewel-block/scripts/boot.js',
-      'jewel-block/scripts/preload.js',
-      'jewel-block/scripts/menu.js',
-      'jewel-block/scripts/game.js'
+      'assets/jewel-block/scripts/phaser.min.js',
+      'assets/jewel-block/scripts/lib.js',
+      'assets/jewel-block/scripts/global.js',
+      'assets/jewel-block/scripts/boot.js',
+      'assets/jewel-block/scripts/preload.js',
+      'assets/jewel-block/scripts/menu.js',
+      'assets/jewel-block/scripts/game.js'
     ];
 
     scripts.forEach(src => {

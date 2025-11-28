@@ -20,11 +20,11 @@ export class DropIt implements OnInit, OnDestroy {
 
     // List of scripts in order
     const scriptUrls = [
-      'drop-it/scripts/phaser.min.js',
-      'drop-it/scripts/boot.js',
-      'drop-it/scripts/preload.js',
-      'drop-it/scripts/menu.js',
-      'drop-it/scripts/game.js'
+      'assets/drop-it/scripts/phaser.min.js',
+      'assets/drop-it/scripts/boot.js',
+      'assets/drop-it/scripts/preload.js',
+      'assets/drop-it/scripts/menu.js',
+      'assets/drop-it/scripts/game.js'
     ];
 
     this.loadScriptsSequentially(scriptUrls);

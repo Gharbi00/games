@@ -1,9 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
-import { FootBallComponent } from './football-game';
-import { KnifeGameComponent } from './knife-game/knife-game.component';
-import { DungeonGame } from './dungeon-game/dungeon-game';
-import {  CrunchyVsMonstersComponent } from './crunchy-vs-monsters/crunchy-vs-monsters';
+import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 @Component({

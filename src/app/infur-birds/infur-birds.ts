@@ -15,8 +15,8 @@ export class InfurBirds implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       const scriptUrls = [
-      'infur-bird/js/phaser.min.js',
-      'infur-bird/js/loader.js'
+      'assets/infur-bird/js/phaser.min.js',
+      'assets/infur-bird/js/loader.js'
       ];
 
       this.loadScriptsSequentially(scriptUrls);

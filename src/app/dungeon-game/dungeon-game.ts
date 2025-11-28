@@ -16,13 +16,13 @@ export class DungeonGame implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     const scriptUrls = [
-      'dungeon-escape/js/phaser.min.js', // Phaser FIRST
-      'dungeon-escape/js/util.js',
-      'dungeon-escape/js/states/BootState.js',
-      'dungeon-escape/js/states/PreloadState.js',
-      'dungeon-escape/js/states/MainMenuState.js',
-      'dungeon-escape/js/states/GameState.js',
-      'dungeon-escape/js/main.js', // Main LAST
+      'assets/dungeon-escape/js/phaser.min.js', // Phaser FIRST
+      'assets/dungeon-escape/js/util.js',
+      'assets/dungeon-escape/js/states/BootState.js',
+      'assets/dungeon-escape/js/states/PreloadState.js',
+      'assets/dungeon-escape/js/states/MainMenuState.js',
+      'assets/dungeon-escape/js/states/GameState.js',
+      'assets/dungeon-escape/js/main.js', // Main LAST
     ];
 
     this.loadScriptsSequentially(scriptUrls);

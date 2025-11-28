@@ -16,13 +16,13 @@ export class Onet implements OnInit {
 
   loadScripts() {
     const scripts = [
-      'onet-cartoon/scripts/phaser.min.js',
-      'onet-cartoon/scripts/lib.js',
-      'onet-cartoon/scripts/global.js',
-      'onet-cartoon/scripts/boot.js',
-      'onet-cartoon/scripts/preload.js',
-      'onet-cartoon/scripts/home.js',
-      'onet-cartoon/scripts/game.js'
+      'assets/onet-cartoon/scripts/phaser.min.js',
+      'assets/onet-cartoon/scripts/lib.js',
+      'assets/onet-cartoon/scripts/global.js',
+      'assets/onet-cartoon/scripts/boot.js',
+      'assets/onet-cartoon/scripts/preload.js',
+      'assets/onet-cartoon/scripts/home.js',
+      'assets/onet-cartoon/scripts/game.js'
     ];
 
     for (let src of scripts) {

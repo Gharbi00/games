@@ -1,55 +1,41 @@
-		* {
-			padding: 0;
-			margin: 0;
-		}
+* {
+	padding: 0;
+	margin: 0;
+}
 
 
-		:host::ng-deep body {
-			margin: 0px !important;
-			overflow: hidden !important;
-			background-color: black;
-			font-family: 'vanila';
-		}
+:host::ng-deep body {
+	margin: 0px !important;
+	overflow: hidden !important;
+	background-color: black;
+	font-family: 'vanila';
+}
 
-		canvas {
-			touch-action-delay: none;
-			touch-action: none;
-			-ms-touch-action: none;
-		}
+canvas {
+	touch-action-delay: none;
+	touch-action: none;
+	-ms-touch-action: none;
+}
 
-		@font-face {
-			font-family: 'vanilla';
-			font-style: normal;
-			font-weight: 800;
-			src: url('/knife-game/font/vanilla-extract.ttf') format('truetype');
-		}
-
-
-		#game_content {
-			font-family: 'vanilla', sans-serif !important;
-		}
-
-		:host::ng-deep body {
-			font-family: 'vanila';
-			/* typo */
-		}
+@font-face {
+	font-family: 'vanilla';
+	font-style: normal;
+	font-weight: 800;
+	src: url('/assets/knife/font/vanilla-extract.ttf') format('truetype');
+}
 
 
+#game_content {
+	font-family: 'vanilla', sans-serif !important;
+}
+
+:host::ng-deep body {
+	font-family: 'vanila';
+	/* typo */
+}
 
 
-		//index.html 
+:host {
+	background-color: #000000;
 
-		/* 		    body {
-      margin: 0px !important;
-      overflow: hidden !important;
-      background-color: black;
-      font-family: 'vanilla', sans-serif!important;
-    }
-
-    @font-face {
-      font-family: 'vanilla';
-      font-style: normal;
-      font-weight: 800;
-      font-family: 'vanilla';
-      src: url('../public/knife-game/font/vanilla-extract.ttf') format('truetype');
-    } */
+}
