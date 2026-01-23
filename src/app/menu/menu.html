@@ -1,69 +1,113 @@
 <div class="container">
-  <div class="logo-header"><img src="gamebox-logo-nobackground.png" alt="GameBox Logo" class="logo"></div>
-  <div class="grid"><a rel="noopener noreferrer" class="card" href="https://scorz.app">
-      <div class="card-content"><img src="scorz-game.png" alt="Scorz">
-        <h2>Scorz</h2>
-        <p class="desc">Predict football scores</p>
-      </div>
-    </a><a rel="noopener noreferrer" class="card" href="/tower">
-      <div class="card-content"><img src="towercover.png" alt="Tower Challenge">
+  <div class="header-bar">
+    <div></div> <!-- left empty spacer -->
+
+    <div class="logo-header">
+      <img src="assets/images/gamebox-logo-nobackground.png" alt="GameBox Logo" class="logo" />
+    </div>
+
+    <div class="display-right">
+      <button class="auth-btn login-btn" *ngIf="!authToken" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        <img src="https://cdn-icons-png.flaticon.com/512/1077/1077063.png" />
+        <span>Login</span>
+      </button>
+
+      <button class="auth-btn logout-btn" *ngIf="authToken" (click)="logout()">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828490.png" />
+        <span>Logout</span>
+      </button>
+    </div>
+  </div>
+
+
+
+  <div class="grid">
+
+    <a rel="noopener noreferrer" class="card" href="/tower">
+      <div class="card-content">
+        <img src="assets/images/towercover.png" alt="Tower Challenge" />
         <h2>Tower Challenge</h2>
-        <p class="desc">Drop the rocks, stack them high, and don’t let them fall!</p>
+        <p class="desc">
+          Drop the rocks, stack them high, and don’t let them fall!
+        </p>
       </div>
     </a><a rel="noopener noreferrer" class="card" href="/dungeon">
-      <div class="card-content"><img src="de-bg.png" alt="Dungeon Escape">
+      <div class="card-content">
+        <img src="assets/images/de-bg.png" alt="Dungeon Escape" />
         <h2>Dungeon Escape</h2>
         <p class="desc">Escape the dungeon. Avoid traps. Survive.</p>
       </div>
     </a><a rel="noopener noreferrer" class="card" href="/knife">
-      <div class="card-content"><img src="knifeshot-game.png" alt="Knifeshot">
+      <div class="card-content">
+        <img src="assets/images/knifeshot-game.png" alt="Knifeshot" />
         <h2>Knifeshot</h2>
         <p class="desc">Throw the perfect blade</p>
       </div>
     </a><a rel="noopener noreferrer" class="card" href="/ball">
-      <div class="card-content"><img src="dribbler-game.png" alt="Dribbler">
+      <div class="card-content">
+        <img src="assets/images/dribbler-game.png" alt="Dribbler" />
         <h2>Dribbler</h2>
         <p class="desc">Master the dribble</p>
       </div>
     </a><a rel="noopener noreferrer" class="card" href="/crunchy">
-      <div class="card-content"><img src="crunchvyconsters.png" alt="Crunchy vs Monsters">
+      <div class="card-content">
+        <img src="assets/images/crunchvyconsters.png" alt="Crunchy vs Monsters" />
         <h2>Crunchy vs Monsters</h2>
         <p class="desc">Help Crunchy defeat the monsters and save the world!</p>
       </div>
     </a><a rel="noopener noreferrer" class="card" href="/birdswar">
-      <div class="card-content"><img src="birdsofwarcover.png" alt="Birds of War">
+      <div class="card-content">
+        <img src="assets/images/birdsofwarcover.png" alt="Birds of War" />
         <h2>Birds of War</h2>
-        <p class="desc">Command your war birds, strike the enemy, and conquer the skies!
+        <p class="desc">
+          Command your war birds, strike the enemy, and conquer the skies!
         </p>
       </div>
     </a><a rel="noopener noreferrer" class="card" href="/infuriated">
-      <div class="card-content"><img src="furibird.png" alt="Mildly Infuriated Bird">
+      <div class="card-content">
+        <img src="assets/images/furibird.png" alt="Mildly Infuriated Bird" />
         <h2>Mildly Infuriated Bird</h2>
-        <p class="desc">He’s not furious… just annoyed. Launch him and cause some chaos!
+        <p class="desc">
+          He’s not furious… just annoyed. Launch him and cause some chaos!
         </p>
       </div>
     </a><a rel="noopener noreferrer" class="card" href="/dropit">
-      <div class="card-content"><img src="dropitcover.png" alt="Drop It">
+      <div class="card-content">
+        <img src="assets/images/dropitcover.png" alt="Drop It" />
         <h2>Drop It</h2>
-        <p class="desc">Slide, drop, and stack the blocks. Clear full lines and keep going!
+        <p class="desc">
+          Slide, drop, and stack the blocks. Clear full lines and keep going!
         </p>
       </div>
     </a><a rel="noopener noreferrer" class="card" href="/dropnmerge">
-      <div class="card-content"><img src="dropnmergecover.png" alt="Drop n Merge">
+      <div class="card-content">
+        <img src="assets/images/dropnmergecover.png" alt="Drop n Merge" />
         <h2>Drop n Merge</h2>
-        <p class="desc">Drop the numbers, stack identical ones to merge them, and don’t run
-          out of space!</p>
+        <p class="desc">
+          Drop the numbers, stack identical ones to merge them, and don’t run
+          out of space!
+        </p>
       </div>
     </a><a rel="noopener noreferrer" class="card" href="/jewelblock">
-      <div class="card-content"><img src="jewelblockcover.png" alt="Jewel Block">
+      <div class="card-content">
+        <img src="assets/images/jewelblockcover.png" alt="Jewel Block" />
         <h2>Jewel Block</h2>
-        <p class="desc">Place the blocks, clear full lines, and keep the board from filling
-          up!</p>
+        <p class="desc">
+          Place the blocks, clear full lines, and keep the board from filling
+          up!
+        </p>
       </div>
     </a><a rel="noopener noreferrer" class="card" href="/onet">
-      <div class="card-content"><img src="onetcover.png" alt="Onet">
+      <div class="card-content">
+        <img src="assets/images/onetcover.png" alt="Onet" />
         <h2>Onet</h2>
-        <p class="desc">Match identical tiles to clear the board before time runs out!</p>
+        <p class="desc">
+          Match identical tiles to clear the board before time runs out!
+        </p>
       </div>
-    </a></div>
+    </a>
+  </div>
 </div>
+
+<app-auth class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+  aria-hidden="true"></app-auth>

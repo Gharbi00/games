@@ -81,10 +81,22 @@ var GameState = {
             character.body.allowGravity = false;
             lava.body.velocity.y = preservedReviveData.lavaVelocity;
 
-            score_text.text = "Score: " + String(score);
+            var language = localStorage.getItem('lang') || 'eng';
+            var scorePrefix;
+
+            if (language === 'fr') {
+                scorePrefix = "Score: ";
+            } else if (language === 'ar') {
+                scorePrefix = "النتيجة: ";
+            } else {
+                scorePrefix = "Score: ";
+            }
+
+            score_text.text = scorePrefix + String(score);
 
             preservedReviveData = null;
         }
+
         // create power
         power_background = game.add.sprite(game.world.width / 2, 155, 'power_background');
         power_background.anchor.setTo(0.5);
@@ -96,7 +108,19 @@ var GameState = {
         game.input.onDown.add(onDown);
         game.input.onUp.add(onUp);
 
-        score_text = game.add.bitmapText(game.world.width / 2, 100, 'roundsBlack28', 'Score: ' + String(score), 60);
+        // Get language again for initial score text creation
+        var language = localStorage.getItem('lang') || 'eng';
+        var scorePrefix;
+
+        if (language === 'fr') {
+            scorePrefix = "Score: ";
+        } else if (language === 'ar') {
+            scorePrefix = "النتيجة: ";
+        } else {
+            scorePrefix = "Score: ";
+        }
+
+        score_text = game.add.bitmapText(game.world.width / 2, 100, 'roundsBlack28', scorePrefix + String(score), 60);
         score_text.anchor.setTo(0.5);
         preservedReviveData = null;
         isReviving = false;
@@ -106,33 +130,27 @@ var GameState = {
     },
 
     update: function () {
-        // check for character collision against bounds
         game.physics.arcade.collide(character, bounds, onBoundsCollision);
         if (character.obj.alive) {
             previousPositions.push({ x: character.x, y: character.y });
             if (previousPositions.length > 50) {
-                previousPositions.shift(); // Keep only the latest 20 positions
+                previousPositions.shift();
             }
         }
 
-
-        // check for character collision against lava
         if (character.obj.alive) {
             game.physics.arcade.collide(character, lava, onLavaCollision, onLavaCollisionProcess);
         }
 
-        // check for character collision againts acid
         if (character.obj.alive) {
             game.physics.arcade.collide(character, acids_right, onAcidCollision);
             game.physics.arcade.collide(character, acids_left, onAcidCollision);
         }
 
-        // check for character collision against coins
         if (character.obj.alive) {
             game.physics.arcade.collide(character, coins, onCoinCollision, onCoinCollisionProcess);
         }
 
-        // roll character
         if (character.obj.active && character.body.velocity.x != 0) {
             character.angle += Phaser.Math.sign(character.body.velocity.x) * 12;
         }
@@ -145,8 +163,29 @@ var GameState = {
                 jump();
             }
         }
-        // update score text
-        score_text.text = "Score: " + String(score);
+
+        var language = localStorage.getItem('lang') || 'eng';
+        var scorePrefix;
+
+if (language === 'ar') {
+    scorePrefix = "النتيجة: ";
+
+    if (score_text && score_text.destroy) {
+        score_text.destroy();
+    }
+
+    score_text = game.add.text(game.world.width / 2, 80, // Changed from 100 to 95 (5px higher)
+        scorePrefix + String(score), {
+        font: "60px Arial, 'Times New Roman', Tahoma",
+        fill: "#ffffff",
+        align: "right" 
+    });
+    score_text.anchor.setTo(0.5);
+
+} else {
+    scorePrefix = "Score: ";
+    score_text.text = scorePrefix + String(score);
+}
 
         if (!character.obj.alive && !isReviving) {
             if (character.y > game.world.height + 200) {
@@ -155,7 +194,6 @@ var GameState = {
                 showGameOverScreen();
             }
         }
-
     },
 
     render: function () {
@@ -520,19 +558,28 @@ function showGameOverScreen() {
 
     const screenOffsetY = 50;
 
-    gameOverScreen = game.add.image(game.world.width / 2, game.world.height / 2 + screenOffsetY, 'gameover');
+    // Get current language and use appropriate game over image
+    var language = localStorage.getItem('lang') || 'eng';
+    var gameOverImageKey = 'gameover-' + language;
+
+    // Check if language-specific image exists, fallback to default
+    if (!game.cache.checkImageKey(gameOverImageKey)) {
+        gameOverImageKey = 'gameover'; // Fallback to default
+    }
+
+    gameOverScreen = game.add.image(game.world.width / 2, game.world.height / 2 + screenOffsetY, gameOverImageKey);
     gameOverScreen.anchor.setTo(0.5);
     gameOverScreen.scale.setTo(0.6, 0.7);
     gameOverGroup.add(gameOverScreen);
 
     var style = { font: "50px Arial", fill: "#362315", align: "center" };
-    _score = game.add.text(game.world.centerX, game.world.centerY - 120 + screenOffsetY, score, style);
+    _score = game.add.text(game.world.centerX, game.world.centerY - 100 + screenOffsetY, score, style);
     _score.anchor.setTo(0.5);
     gameOverGroup.add(_score);
 
     var hs = localStorage.getItem("highscore");
-    var styleHS = { font: "30px Arial", fill: "#362315", align: "center" };
-    _scoreHS = game.add.text(game.world.centerX, game.world.centerY +0 + screenOffsetY, hs, styleHS);
+    var styleHS = { font: "40px Arial", fill: "#362315", align: "center" };
+    _scoreHS = game.add.text(game.world.centerX, game.world.centerY + 0 + screenOffsetY, hs, styleHS);
     _scoreHS.anchor.setTo(0.5);
     gameOverGroup.add(_scoreHS);
 
@@ -540,9 +587,8 @@ function showGameOverScreen() {
     const buttonHeight = 80;
     const buttonY = game.world.centerY + 110 + screenOffsetY;
 
-    // Home button (transparent)
     const homeHitbox = game.add.graphics(0, 0);
-    homeHitbox.beginFill(0x000000, 0); // fully transparent
+    homeHitbox.beginFill(0x000000, 0);
     homeHitbox.drawRect(0, 0, buttonWidth, buttonHeight);
     homeHitbox.endFill();
     homeHitbox.x = game.world.centerX - buttonWidth - 40;
@@ -550,6 +596,7 @@ function showGameOverScreen() {
     homeHitbox.inputEnabled = true;
     homeHitbox.input.useHandCursor = true;
     homeHitbox.events.onInputDown.add(() => {
+        score = 0;
         console.log("Going back to Main Menu");
         if (gameOverGroup) {
             gameOverGroup.destroy(true);
@@ -559,7 +606,6 @@ function showGameOverScreen() {
     }, this);
     gameOverGroup.add(homeHitbox);
 
-    // Hidden Home label
     const homeLabel = game.add.text(
         homeHitbox.x + buttonWidth / 2,
         homeHitbox.y + buttonHeight / 2,
@@ -567,12 +613,11 @@ function showGameOverScreen() {
         { font: "30px Arial", fill: "#362315" }
     );
     homeLabel.anchor.setTo(0.5);
-    homeLabel.alpha = 0; // Make text transparent
+    homeLabel.alpha = 0;
     gameOverGroup.add(homeLabel);
 
-    // Revive button (transparent)
     const reviveHitbox = game.add.graphics(0, 0);
-    reviveHitbox.beginFill(0x000000, 0); // fully transparent
+    reviveHitbox.beginFill(0x000000, 0);
     reviveHitbox.drawRect(0, 0, buttonWidth, buttonHeight);
     reviveHitbox.endFill();
     reviveHitbox.x = game.world.centerX + 40;
@@ -584,7 +629,6 @@ function showGameOverScreen() {
     }, this);
     gameOverGroup.add(reviveHitbox);
 
-    // Hidden Revive label
     const reviveLabel = game.add.text(
         reviveHitbox.x + buttonWidth / 2,
         reviveHitbox.y + buttonHeight / 2,
@@ -592,118 +636,32 @@ function showGameOverScreen() {
         { font: "30px Arial", fill: "#362315" }
     );
     reviveLabel.anchor.setTo(0.5);
-    reviveLabel.alpha = 0; // Make text transparent
+    reviveLabel.alpha = 0;
     gameOverGroup.add(reviveLabel);
 }
-
-
-
-
-
-
-
 
 function revivePlayer() {
     if (isReviving) return;
 
     isReviving = true;
-
-    // Destroy game over UI group
     if (gameOverGroup) {
         gameOverGroup.destroy(true);
         gameOverGroup = null;
     }
 
-    // Preserve state before restart
+    const leftSideX = 100;
+
     preservedReviveData = {
         score: savedScore,
-        characterX: savedPosition.x,
+        characterX: leftSideX,
         characterY: savedPosition.y,
         lavaVelocity: lava.body.velocity.y
     };
 
     localStorage.removeItem('lastJumpPosition');
-
-    // Create semi-transparent dark overlay
-    const overlay = game.add.graphics(0, 0);
-    overlay.beginFill(0x000000, 0.6); // black with 60% opacity
-    overlay.drawRect(0, 0, game.width, game.height);
-    overlay.endFill();
-
-    // Show countdown text
-    let count = 3;
-    const countdownText = game.add.text(game.world.centerX, game.world.centerY, count, {
-        font: "70px Arial",
-        fill: "#ffffff",
-        align: "center"
-    });
-    countdownText.anchor.setTo(0.5);
-
-    // Countdown logic
-    const countdownTimer = game.time.events.loop(Phaser.Timer.SECOND, function () {
-        count--;
-        if (count > 0) {
-            countdownText.text = count;
-        } else {
-            game.time.events.remove(countdownTimer);
-            countdownText.destroy();
-            overlay.destroy(); // Remove the dark screen
-
-            // Restart the game
-            game.state.restart();
-        }
-    }, this);
+    game.state.restart();
 }
 
-//tap to resume mode
-
-/* function revivePlayer() {
-    if (isReviving) return;
-
-    isReviving = true;
-
-    // Destroy game over UI group
-    if (gameOverGroup) {
-        gameOverGroup.destroy(true);
-        gameOverGroup = null;
-    }
-
-    // Preserve state before restart
-    preservedReviveData = {
-        score: savedScore,
-        characterX: savedPosition.x,
-        characterY: savedPosition.y,
-        lavaVelocity: lava.body.velocity.y
-    };
-
-    localStorage.removeItem('lastJumpPosition');
-
-    // Create semi-transparent dark overlay
-    const overlay = game.add.graphics(0, 0);
-    overlay.beginFill(0x000000, 0.6); // black with 60% opacity
-    overlay.drawRect(0, 0, game.width, game.height);
-    overlay.endFill();
-
-    // Show "Tap to Resume" text
-    const resumeText = game.add.text(game.world.centerX, game.world.centerY, 'Tap to Resume', {
-        font: "50px Arial",
-        fill: "#ffffff",
-        align: "center"
-    });
-    resumeText.anchor.setTo(0.5);
-
-    // Set input handler
-    const onResume = () => {
-        overlay.destroy();
-        resumeText.destroy();
-        game.input.onDown.remove(onResume); // remove listener
-        game.state.restart(); // revive!
-    };
-
-    // Wait for tap
-    game.input.onDown.add(onResume);
-}
- */
 
 
 function jump() {

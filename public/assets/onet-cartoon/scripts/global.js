@@ -18,7 +18,18 @@ let defPlayerData = {
 	score: 0,
 }
 let lastTimer = -1;
+var performance = window.performance || window.mozPerformance || window.msPerformance || window.webkitPerformance || {};
+var navigation = performance.navigation || {};
 
+localStorage.removeItem("gimcraft_onet_array");
+
+console.log("LocalStorage items cleared");
+
+if (navigation.type === 1) {
+	console.log("Page was reloaded");
+} else {
+	console.log("Game started fresh");
+}
 loadData();
 function loadData() {
     // let localData = getData(storageKey);

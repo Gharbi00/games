@@ -74,7 +74,7 @@
 },
 "title":
 {
-	"frame": {"x":332,"y":0,"w":852,"h":88},
+	"frame": {"x":332,"y":0,"w":852,"h":140},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":852,"h":88},

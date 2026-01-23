@@ -76,7 +76,7 @@ Menu.prototype.create = function () {
 
   // Best score bar
   this.add.sprite(352, 800, "best_bar");
-  this.add.text(395, 805, bestscore, {
+  this.add.text(395, 735, bestscore, {
     fontFamily: "norwester",
     fontSize: 43,
     align: "center",

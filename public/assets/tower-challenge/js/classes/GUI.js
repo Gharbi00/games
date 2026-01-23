@@ -131,8 +131,14 @@ GUI.prototype.reviveGame = function() {
     game.time.events.add(Phaser.Timer.SECOND, tick);
 
     // Unfreeze crates physics
-    game.groups.crates.forEach(crate => {
-        if (crate.body) crate.body.static = false;
+    game.groups.crates.children.forEach(crate => {
+        if (crate) {
+            crate.visible = true;
+            if (crate.body) {
+                crate.body.static = false;
+                crate.body.enable = true;
+            }
+        }
     });
 
     // Optional sound

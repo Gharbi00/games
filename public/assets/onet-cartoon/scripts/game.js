@@ -100,7 +100,18 @@ class Game extends Phaser.Scene {
 
 		const header = this.add.sprite(config.width / 2, 70, 'header').setOrigin(0.5);
 
-		this.add.text(config.width / 2, 20, "Score", {
+		var language = localStorage.getItem('lang') || 'eng';
+		var scoreText;
+
+		if (language === 'fr') {
+			scoreText = 'Score';
+		} else if (language === 'ar') {
+			scoreText = 'النتيجة';
+		} else {
+			scoreText = 'Score';
+		}
+
+		this.add.text(config.width / 2, 20, scoreText, {
 			fontFamily: 'arco',
 			fontSize: 24,
 			align: 'center',
@@ -267,7 +278,7 @@ class Game extends Phaser.Scene {
 
 									this.popup.setVisible(false);
 
-									
+
 									this.timeLeft += 10;
 									if (this.timeLeft > this.MAX_TIME_LIMIT) {
 										this.timeLeft = this.MAX_TIME_LIMIT; // cap at max
@@ -1178,7 +1189,7 @@ class Game extends Phaser.Scene {
 		let txtHighScore = this.add.text(containerHighScore.x, containerHighScore.y + 40, best_score, { fontFamily: 'arco', fontSize: 72, align: 'center', color: '#FFFFFF' }).setOrigin(0.5);
 
 		let btnRevive = createButton(bgPopup.x - 80, bgPopup.y + 280, 'revive', this);
-		let btnPlay = createButton(bgPopup.x - 0, bgPopup.y + 280, 'play-popup', this);
+		let btnPlay = createButton(bgPopup.x - 80, bgPopup.y + 280, 'play-popup', this);
 		let btnHome = createButton(bgPopup.x + 80, bgPopup.y + 280, 'home', this);
 
 		this.popup.addMultiple([dark, bgPopup, btnPlay, txtHead, txtScore, containerHighScore, containerScore, txtHighScore, btnHome])
@@ -1211,16 +1222,29 @@ class Game extends Phaser.Scene {
 
 		let bgPopup = this.add.sprite(this.game.config.width / 2, this.game.config.height / 2, 'panel-gameover').setDepth(2);
 
-		let txtHead = this.add.text(bgPopup.x, bgPopup.y - 250, 'GAME OVER', {
-			fontFamily: 'arco',
+		var language = localStorage.getItem('lang') || 'eng';
+
+		// 1. "GAME OVER" text
+		var gameOverText;
+		if (language === 'fr') {
+			gameOverText = 'JEU TERMINÉ';
+		} else if (language === 'ar') {
+			gameOverText = 'انتهت اللعبة';
+		} else {
+			gameOverText = 'GAME OVER';
+		}
+
+		let txtHead = this.add.text(bgPopup.x, bgPopup.y - 250, gameOverText, {
+			fontFamily: language === 'ar' ? 'Arial, Tahoma' : 'arco', // Different font for Arabic
 			fontSize: 52,
-			align: 'center',
+			align: language === 'ar' ? 'right' : 'center',
 			color: '#FFB3DB',
 			fontStyle: 'bold',
 			stroke: '#9E1F63',
 			strokeThickness: 8
 		}).setOrigin(0.5);
 
+		// 2. Score container (number only, no translation needed for the number)
 		let containerScore = this.add.sprite(bgPopup.x, bgPopup.y - 100, 'container-score').setOrigin(0.5);
 		let txtScore = this.add.text(containerScore.x, containerScore.y + 15, playerData.score, {
 			fontFamily: 'arco',
@@ -1229,6 +1253,7 @@ class Game extends Phaser.Scene {
 			color: '#FFFFFF'
 		}).setOrigin(0.5);
 
+		// 3. High Score text (if you have a label, otherwise just the number)
 		let containerHighScore = this.add.sprite(bgPopup.x, bgPopup.y + 80, 'container-highscore').setOrigin(0.5);
 		let txtHighScore = this.add.text(containerHighScore.x, containerHighScore.y + 40, best_score, {
 			fontFamily: 'arco',

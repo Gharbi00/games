@@ -110,6 +110,7 @@ Load.prototype.preload = function () {
   this.load.image("btn_restart", "assets/drop-it/img/btn_restart.png");
   this.load.image("btn_pause", "assets/drop-it/img/btn_pause.png");
   this.load.image("btn_play", "assets/drop-it/img/btn_play.png");
+  this.load.image("btn_revive", "assets/drop-it/img/btn_revive.png");
   this.load.image("btn_practice", "assets/drop-it/img/btn_practice.png");
 
   for (var a = 1; 4 >= a; a++) this.load.image("a" + a, "assets/drop-it/img/a" + a + ".png");

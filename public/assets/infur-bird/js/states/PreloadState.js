@@ -9,8 +9,17 @@ var PreloadState = {
         game.load.setPreloadSprite(game.preloadBar);
 
         // Load assets
-        game.load.atlasJSONHash('atlas', 'assets/infur-bird/assets/images/atlas.png', 'assets/infur-bird/assets/images/atlas.json');
-        game.load.atlasJSONHash('menu', 'assets/infur-bird/assets/images/menu.png', 'assets/infur-bird/assets/images/menu.json');
+        var language = localStorage.getItem('lang') || 'eng';
+
+        // Load main atlas based on language
+        game.load.atlasJSONHash('atlas',
+            'assets/infur-bird/assets/images/atlas-' + language + '.png',
+            'assets/infur-bird/assets/images/atlas.json');
+
+        // Load menu atlas based on language
+        game.load.atlasJSONHash('menu',
+            'assets/infur-bird/assets/images/menu-' + language + '.png',
+            'assets/infur-bird/assets/images/menu.json');
         game.load.image('revive', 'assets/infur-bird/assets/images/revive.png');
         game.load.image('practice', 'assets/infur-bird/assets/images/practice.png');
 

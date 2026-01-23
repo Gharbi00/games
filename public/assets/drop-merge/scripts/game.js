@@ -617,7 +617,7 @@ class Game extends Phaser.Scene {
 
 				// Create the button using btn_close image
 				let btn = self.add.sprite(startX + (i - 1) * spacing, startY, 'btn_close').setInteractive();
-				btn.setScale(0.5);
+				btn.setScale(1);
 				btn.button = true;
 
 				// Add the number on top of the button

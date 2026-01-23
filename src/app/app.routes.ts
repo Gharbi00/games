@@ -12,9 +12,9 @@ import { DropMerge } from './drop-merge/drop-merge';
 import { Jewel } from './jewel/jewel';
 import { Onet } from './onet/onet';
 import { FootBallComponent } from './ball/component/football.component';
+import { Admin } from './admin/admin';
 export const routes: Routes = [
-    { path: '', redirectTo: '/menu', pathMatch: 'full' },
-    { path: 'menu', component: Menu }, // This is your button screen
+    { path: '', component: Menu }, // This is your button screen
     { path: 'dungeon', component: DungeonGame },
     { path: 'crunchy', component: CrunchyVsMonstersComponent },
     { path: 'ball', component: FootBallComponent },
@@ -26,4 +26,5 @@ export const routes: Routes = [
     { path: 'dropnmerge', component: DropMerge },
     { path: 'jewelblock', component: Jewel },
     { path: 'onet', component: Onet },
+    { path: 'admin', component: Admin },
 ];

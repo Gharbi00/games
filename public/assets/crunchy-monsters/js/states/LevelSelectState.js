@@ -31,16 +31,31 @@ function showLevelSelection() {
     .anchor.setTo(0.5);
 
   var buttonY = game.world.centerY + 80;
-  var textOffsetY = -20; // Move text up by 50 pixels from button center
-  var offsetX = 140; // Horizontal spacing
+  var textOffsetY = -20;
+  var offsetX = 140;
 
-  // === PLAY BUTTON (Left) ===
+  var language = localStorage.getItem('lang') || 'eng';
+
+  var translations = {
+    'eng': {
+      'PLAY': 'PLAY'
+    },
+    'fr': {
+      'PLAY': 'JOUER'
+    },
+    'ar': {
+      'PLAY': 'لعب'
+    }
+  };
+
+  var langTranslations = translations[language] || translations['eng'];
+  var playTextTranslated = langTranslations['PLAY'] || 'PLAY';
+
   var playButton = game.add.button(
-    game.world.centerX - offsetX +150,
+    game.world.centerX - offsetX + 150,
     buttonY,
     "playBtn",
     function () {
-      localStorage.setItem("mode", "play"); // Set mode to play
       onStartLevel({ level: 0 });
     }
   );
@@ -49,16 +64,17 @@ function showLevelSelection() {
   var playText = game.add.text(
     playButton.x,
     playButton.y + textOffsetY,
-    "Play"
+    playTextTranslated,
+    {
+      font: "Arial Black",
+      fontSize: 30,
+      fill: "#ffffff",
+      stroke: "#b8860b",
+      strokeThickness: 6,
+      align: "center"
+    }
   );
   playText.anchor.set(0.5);
-  playText.align = "center";
-  playText.font = "Arial Black";
-  playText.fontSize = 30;
-  playText.fill = "#ffffff";
-  playText.stroke = "#b8860b";
-  playText.strokeThickness = 6;
-
 }
 
 function onStartLevel(button) {
@@ -80,8 +96,6 @@ function onStartLevel(button) {
   }
 
   game.reviveMode = isRevive;
-
-  // ✅ PASS waveList (not null!)
   game.spawner = new Spawner(game, 0, waveList);
 
   game.state.start("GameState", true, false, button.level + 1);

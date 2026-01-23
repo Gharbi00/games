@@ -29,7 +29,7 @@ MainMenuScreen.prototype.showButtons = function () {
   this.buttonPlay = game.add.button(
     game.world.centerX + spacing / 2,
     buttonY,
-    'play', // 👈 image key
+    'play', 
     function () {
       game.storage.setItem("mode", "play");
       game.state.start("GameState");
@@ -40,17 +40,7 @@ MainMenuScreen.prototype.showButtons = function () {
   this.buttonPlay.scale.setTo(0.3 );
   game.groups.gui.add(this.buttonPlay);
 
-  // Practice Button
-  this.buttonPractice = game.add.button(
-    game.world.centerX - spacing / 2,
-    buttonY,
-    'practice', // 👈 image key
-    function () {
-      game.storage.setItem("mode", "practice");
-      game.state.start("GameState");
-    },
-    this
-  );
+
   this.buttonPractice.anchor.setTo(0.5);
   this.buttonPractice.scale.setTo(0.3);
   game.groups.gui.add(this.buttonPractice);

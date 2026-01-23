@@ -20,7 +20,7 @@ GameOver.prototype = Object.create(Phaser.Sprite.prototype);
 GameOver.prototype.constructor = GameOver;
 
 GameOver.prototype.showMenus = function () {
-    var hs = game.add.text(game.world.centerX, game.world.centerY - 107, this.hs);
+    var hs = game.add.text(game.world.centerX, game.world.centerY - 120, this.hs);
     hs.align = 'center';
     hs.anchor.setTo(0.5);
     hs.font = 'feast';
@@ -30,7 +30,7 @@ GameOver.prototype.showMenus = function () {
     hs.strokeThickness = 8;
     game.groups.gui.add(hs);
 
-    var score = game.add.text(game.world.centerX, game.world.centerY + 7, this.score);
+    var score = game.add.text(game.world.centerX, game.world.centerY -10 , this.score);
     score.align = 'center';
     score.anchor.setTo(0.5);
     score.font = 'feast';

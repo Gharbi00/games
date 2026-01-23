@@ -1,0 +1,86 @@
+<div class="admin-layout">
+
+  <!-- ASIDE -->
+  <aside class="sidebar">
+    <h2>📊 Dashboard</h2>
+
+    <nav>
+      <button (click)="view = 'overview'" [class.active]="view === 'overview'">
+        Overview
+      </button>
+      <button (click)="view = 'games'" [class.active]="view === 'games'">
+        Top Games
+      </button>
+      <button (click)="view = 'leaderboard'" [class.active]="view === 'leaderboard'">
+        Leaderboard
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- OVERVIEW -->
+    <section *ngIf="view === 'overview'">
+      <h1>🎮 Admin Game Statistics</h1>
+
+      <div *ngFor="let user of stats | keyvalue" class="card">
+        <div class="card-content">
+          <h2>{{ user.key }}</h2>
+
+          <div *ngFor="let game of ($any(user.value) | keyvalue)">
+            <p>
+              <strong>{{ games[$any(game.key)] || game.key }}</strong>
+              — {{ formatTime($any(game.value)) }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP GAMES CHART -->
+    <section *ngIf="view === 'games'">
+      <h1>🔥 Top Played Games</h1>
+
+      <!-- Apex Bar Chart -->
+      <apx-chart 
+        [series]="topGamesChartOptions.series"
+        [chart]="topGamesChartOptions.chart"
+        [xaxis]="topGamesChartOptions.xaxis"
+        [title]="topGamesChartOptions.title"
+        [dataLabels]="topGamesChartOptions.dataLabels"
+        [theme]="{ mode: 'dark' }"
+      ></apx-chart>
+
+      <div class="card" *ngFor="let game of topGames">
+        <div class="card-content">
+          <h2>{{ games[game.name] || game.name }}</h2>
+          <p>Total time: {{ formatTime(game.time) }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD CHART -->
+    <section *ngIf="view === 'leaderboard'">
+      <h1>🏆 Leaderboard</h1>
+
+      <!-- Apex Pie Chart -->
+      <apx-chart 
+        [series]="leaderboardChartOptions.series"
+        [chart]="leaderboardChartOptions.chart"
+        [labels]="leaderboardChartOptions.labels"
+        [title]="leaderboardChartOptions.title"
+        [legend]="leaderboardChartOptions.legend"
+        [theme]="{ mode: 'dark' }"
+      ></apx-chart>
+
+      <div class="card" *ngFor="let user of leaderboard; let i = index">
+        <div class="card-content">
+          <h2>#{{ i + 1 }} {{ user.email }}</h2>
+          <p>Total playtime: {{ formatTime(user.totalTime) }}</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>

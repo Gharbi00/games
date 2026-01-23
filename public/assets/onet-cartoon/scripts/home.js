@@ -17,11 +17,25 @@ class Home extends Phaser.Scene {
 			repeat: -1,
 		});
 		this.add.sprite(360, 550, 'icon-crown');
-		this.add.text(360, 630, 'BEST SCORE:', { fontFamily: 'arco', fontSize: 35, align: 'center', color: '#FFD700' }).setOrigin(0.5);
-		this.add.text(360, 670, String(best_score), { fontFamily: 'arco', fontSize: 30, align: 'center', color: '#FFFFFF' }).setOrigin(0.5);
-		let btnPlay = createButton(360, 840, 'new', this);
+		var language = localStorage.getItem('lang') || 'eng';
+		var bestScoreText;
 
-		/* 		let btnNew = createButton(360, 1100, 'new', this);
+		if (language === 'fr') {
+			bestScoreText = 'MEILLEUR SCORE:';
+		} else if (language === 'ar') {
+			bestScoreText = ': أفضل نتيجة';
+		} else {
+			bestScoreText = 'BEST SCORE:';
+		}
+
+		this.add.text(360, 630, bestScoreText, {
+			fontFamily: 'arco',
+			fontSize: 35,
+			align: 'center',
+			color: '#FFD700'
+		}).setOrigin(0.5); this.add.text(360, 670, String(best_score), { fontFamily: 'arco', fontSize: 30, align: 'center', color: '#FFFFFF' }).setOrigin(0.5);
+		let btnPlay = createButton(360, 840, 'new', this);
+		btnPlay.setScale(0.5);				/* 		let btnNew = createButton(360, 1100, 'new', this);
 				if(!last_array){
 					btnNew.alpha = 0.5;
 				} */
@@ -40,7 +54,7 @@ class Home extends Phaser.Scene {
 						if (obj.name === 'new') {
 							//playerData.drop_mode = 0;
 							//playerData.score = 0;
-							localStorage.setItem("mode", "play");
+							//localStorage.setItem("mode", "play");
 							self.scene.start('game');
 						} /* else if(obj.name === 'new'){
 							clearData();
@@ -48,7 +62,7 @@ class Home extends Phaser.Scene {
 							localStorage.setItem("mode", "play");
 						} */
 						else if (obj.name === 'practice') {
-							localStorage.setItem("mode", "practice");
+							//localStorage.setItem("mode", "practice");
 							self.scene.start('game');
 						}
 					}

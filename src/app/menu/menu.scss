@@ -139,3 +139,66 @@ html, body, app-root {
     height: auto;
   }
 }
+
+
+
+.auth-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.auth-btn img {
+  width: 22px;
+  height: 22px;
+}
+
+/* LOGIN */
+.login-btn {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #fff;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(79, 172, 254, 0.4);
+}
+
+/* LOGOUT */
+.logout-btn {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: #fff;
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 75, 43, 0.4);
+}
+
+
+.header-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 70px;
+  padding: 0 20px;
+}
+
+.logo-header {
+  justify-self: center;
+}
+
+.display-right {
+  justify-self: end;
+}
+
+.logo {
+  height: 45px;
+}

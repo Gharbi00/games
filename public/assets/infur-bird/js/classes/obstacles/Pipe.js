@@ -36,7 +36,7 @@ Pipe.prototype.update = function() {
 Pipe.prototype.generateBlocks = function(blocksNumber, side) {
     if (side === 'bottom' && blocksNumber === 0) return this.generateCoins(game.world.height - 279);
 
-    var yy = side === 'bottom' ? game.world.height - 178 : (game.world.height - 178) - ((7 - blocksNumber) * 41 + 48) - 180;
+    var yy = side === 'bottom' ? game.world.height - 178 : (game.world.height - 178) - ((7 - blocksNumber) * 41 + 48) - 230; 
 
     var bottom = game.add.sprite(this.x, yy - 22, 'atlas', 'pipe_bottom');
     game.groups.obstacles.add(bottom);

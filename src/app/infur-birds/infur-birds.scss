@@ -1,0 +1,11 @@
+@font-face {
+    font-family: 'feast';
+    src: url('/assets/infur-bird/assets/fonts/feasfbrg-webfont.woff2') format('woff2'),
+        url('/assets/infur-bird/assets/fonts/feasfbrg-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:host::ng-deep body ,#game-container {
+    font-family: 'feast'!important;
+}

@@ -206,37 +206,43 @@ function resetCamera() {
 }
 
 function processScores() {
+    var currentScore = 0;
+    var visibleCrates = [];
+    
     game.groups.crates.children.forEach(function(crate) {
-        if (crate.body) crate.body.static = true;
-    });
-
-    var crates = [];
-    game.groups.crates.children.forEach(function(crate) {
-        if (crate.body) {
-            crate.score = Math.ceil(Math.abs(crate.y - 850) / 50) * 5;
-            crates.push(crate);
+        if (crate && crate.body && crate.visible !== false) {
+            crate.body.static = true;
+            crate.visible = false;
+            
+            var score = Math.ceil(Math.abs(crate.y - 850) / 50) * 5;
+            crate.score = score;
+            currentScore += score;
+            
+            visibleCrates.push(crate);
         }
     });
 
-    crates.sort(function(a, b) {
-        if (a.score > b.score) {
-            return 1;
-          }
-          if (a.score < b.score) {
-            return -1;
-          }
-          return 0;
+    // Sort crates by score for display animation
+    visibleCrates.sort(function(a, b) {
+        if (a.score > b.score) return 1;
+        if (a.score < b.score) return -1;
+        return 0;
     });
 
+    // Update session score with current blocks only
+    game.session.score = currentScore;
+
     game.gui.initFinalScore();
-    showScores(crates);
+    showScoresWithHiddenCrates(visibleCrates);
 }
 
-function showScores(crates) {
+function showScoresWithHiddenCrates(crates) {
     if (crates.length === 0) {
         end();
     } else {
         var crate = crates.shift();
+        
+        // Show score at crate's position
         var scoreText = game.add.text(crate.x, crate.y, crate.score);
         scoreText.anchor.setTo(0.5);
         scoreText.align = 'center';
@@ -246,16 +252,19 @@ function showScores(crates) {
         scoreText.strokeThickness = 4;
         scoreText.scale.setTo(0);
         game.groups.guiTop.add(scoreText);
+        
         game.add.tween(scoreText.scale).to({x: 2, y: 2}, 500, 'Linear', true).onComplete.add(function() {
             scoreText.destroy();
         }, this);
 
         game.session.score += crate.score;
-        crate.destroy();
-        game.time.events.add(150, showScores, this, crates);
+        
+        // DON'T destroy, just keep hidden
+        game.time.events.add(150, showScoresWithHiddenCrates, this, crates);
         game.gui.updateScore();
     }
 }
+
 
 function end() {
     game.gui.finalizeScore();

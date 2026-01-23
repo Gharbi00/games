@@ -22,11 +22,10 @@ var BootState = {
     create: function () {
         game.stage.backgroundColor = '#fff';
 
-        // add orientation controller
-        if (game.settings.lockOrientation) {
+/*         if (game.settings.lockOrientation) {
             game.orientation = new Orientation(game.settings.displayOrientation);
             game.orientation.checkOrientation();
-        }
+        } */
 
         // add storage controller
         game.storage = new Storage(game.settings.storagePrefix);

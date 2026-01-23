@@ -1,14 +1,20 @@
 GameOver = function (game) {
+  var language = localStorage.getItem('lang') || 'eng';
+  var gameOverImageKey = 'game-over-' + language;
+
+  if (!game.cache.checkImageKey(gameOverImageKey)) {
+    gameOverImageKey = 'game-over-eng';
+  }
+
   Phaser.Sprite.call(
     this,
     game,
     game.world.centerX,
     game.world.height + 155,
-    "gameOverBG"
+    gameOverImageKey
   );
   this.anchor.setTo(0.5);
-
-  this.scale.setTo(1.7);
+  this.scale.setTo(1);
 
   game.add.existing(this);
 
@@ -23,8 +29,8 @@ GameOver.prototype.constructor = GameOver;
 
 GameOver.prototype.showButtons = function () {
   var buttonY = this.y + 60;
-  var textOffsetY = -15; // Move text up by 40 pixels
-  var spacing = 200;
+  var textOffsetY = -15;
+  var spacing = 300;
 
   var textStyle = {
     font: "Arial Black",
@@ -35,73 +41,70 @@ GameOver.prototype.showButtons = function () {
     align: "center",
   };
 
-  var mode = localStorage.getItem("mode");
+  var language = localStorage.getItem('lang') || 'eng';
 
-  if (mode === "play") {
-    // === HOME BUTTON (LEFT) ===
-    var homeButton = game.add.button(
-      this.x - spacing / 2,
-      buttonY,
-      "playBtn",
-      function () {
-        onLevels(); // Now goes to LevelSelectState
-      },
-      this
-    );
-    homeButton.anchor.set(0.5);
-    homeButton.scale.setTo(0.75);
-    var homeText = game.add.text(
-      homeButton.x,
-      homeButton.y + textOffsetY,
-      "HOME",
-      textStyle
-    );
-    homeText.anchor.set(0.5);
+  var translations = {
+    'eng': {
+      'HOME': 'HOME',
+      'REVIVE': 'REVIVE'
+    },
+    'fr': {
+      'HOME': 'ACCUEIL',
+      'REVIVE': 'RÉANIMER'
+    },
+    'ar': {
+      'HOME': 'الرئيسية',
+      'REVIVE': 'إحياء'
+    }
+  };
 
-    // === REVIVE BUTTON (RIGHT) ===
-    var reviveButton = game.add.button(
-      this.x + spacing / 2,
-      buttonY,
-      "reviveBtn",
-      function () {
-        if (typeof revivePlayer === "function") {
-          revivePlayer();
-        } else {
-          console.warn("revivePlayer function not defined");
-        }
-      },
-      this
-    );
-    reviveButton.anchor.set(0.5);
-    reviveButton.scale.setTo(0.75);
-    var reviveText = game.add.text(
-      reviveButton.x,
-      reviveButton.y + textOffsetY,
-      "REVIVE",
-      textStyle
-    );
-    reviveText.anchor.set(0.5);
-  } else {
-    // === ONLY HOME BUTTON IN PRACTICE MODE ===
-    var homeButton = game.add.button(
-      this.x,
-      buttonY,
-      "playBtn",
-      function () {
-        game.state.start("MainMenu"); // Changed to go to main menu
-      },
-      this
-    );
-    homeButton.anchor.set(0.5);
-    homeButton.scale.setTo(0.75);
-    var homeText = game.add.text(
-      homeButton.x,
-      homeButton.y + textOffsetY,
-      "HOME",
-      textStyle
-    );
-    homeText.anchor.set(0.5);
-  }
+  var langTranslations = translations[language] || translations['eng'];
+  var homeTextTranslated = langTranslations['HOME'] || 'HOME';
+  var reviveTextTranslated = langTranslations['REVIVE'] || 'REVIVE';
+
+  var homeButton = game.add.button(
+    this.x - spacing / 2,
+    buttonY,
+    "playBtn",
+    function () {
+      localStorage.removeItem("lastWaveNumber");
+      onLevels();
+    },
+    this
+  );
+  homeButton.anchor.set(0.5);
+  homeButton.scale.setTo(1);
+  var homeText = game.add.text(
+    homeButton.x,
+    homeButton.y + textOffsetY,
+    homeTextTranslated,
+    textStyle
+  );
+  homeText.anchor.set(0.5);
+
+  var reviveButton = game.add.button(
+    this.x + spacing / 2,
+    buttonY,
+    "reviveBtn",
+    function () {
+      if (typeof revivePlayer === "function") {
+        revivePlayer();
+      } else {
+        console.warn("revivePlayer function not defined");
+      }
+    },
+    this
+  );
+  reviveButton.anchor.set(0.5);
+  reviveButton.scale.setTo(1);
+  var reviveText = game.add.text(
+    reviveButton.x,
+    reviveButton.y + textOffsetY,
+    reviveTextTranslated,
+    textStyle
+  );
+  reviveText.anchor.set(0.5);
+
 };
 
 

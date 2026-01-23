@@ -40,6 +40,9 @@ var PreloadState = {
         game.load.image('buttonLevels', 'assets/crunchy-monsters/assets/images/game/button_levels.png');
         game.load.image('buttonReplay', 'assets/crunchy-monsters/assets/images/game/button_replay.png');
         game.load.image('gameOverBG', 'assets/crunchy-monsters/assets/images/game/game_over_bg.png');
+        game.load.image('game-over-ar', 'assets/crunchy-monsters/assets/images/game/GAME-OVER-AR.png');
+        game.load.image('game-over-eng', 'assets/crunchy-monsters/assets/images/game/GAME-OVER-ENG.png');
+        game.load.image('game-over-fr', 'assets/crunchy-monsters/assets/images/game/GAME-OVER-FR.png');
         game.load.image('dust', 'assets/crunchy-monsters/assets/images/game/dust.png');
         game.load.image('buttonSound', 'assets/crunchy-monsters/assets/images/game/button_sound.png');
         game.load.image('buttonMusic', 'assets/crunchy-monsters/assets/images/game/button_music.png');

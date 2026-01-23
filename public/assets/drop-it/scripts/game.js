@@ -373,11 +373,11 @@ Game.prototype.create = function () {
 
     gameOverGroup.add(g.add.sprite(360, 640, "popup_gameover"));
     gameOverGroup.add(g.add.sprite(360, 424, "txt_gameover"));
-    gameOverGroup.add(draw_button(360, 805, "revive", g)); // Changed to revive
+    gameOverGroup.add((() => { const b = draw_button(365, 805, "revive", g); b.setScale?.(0.83) || b.scale?.setTo?.(0.83); return b; })());
     gameOverGroup.add(draw_button(360, 915, "menu", g));
 
     gameOverGroup.add(
-      g.add.text(390, 578, u, {
+      g.add.text(390, 515, u, {
         fontFamily: "norwester",
         fontSize: 35,
         align: "center",
@@ -386,7 +386,7 @@ Game.prototype.create = function () {
     );
 
     gameOverGroup.add(
-      g.add.text(390, 696, bestscore, {
+      g.add.text(390, 635, bestscore, {
         fontFamily: "norwester",
         fontSize: 35,
         align: "center",
@@ -438,14 +438,14 @@ Game.prototype.create = function () {
   this.add.sprite(config.width / 2, 720, "board");
   var D = this.add.sprite(360, 271, "eye");
   D.alpha = 0;
-  var C = this.add.text(257, 92, u, {
+  var C = this.add.text(257, 38, u, {
     fontFamily: "norwester",
     fontSize: 32,
     align: "center",
     color: "#FFFFFF",
   });
   C.setOrigin(0.5);
-  var B = this.add.text(527, 92, bestscore, {
+  var B = this.add.text(527, 38, bestscore, {
     fontFamily: "norwester",
     fontSize: 32,
     align: "center",

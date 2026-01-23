@@ -2,7 +2,7 @@ var Trap = function(x, y) {
     Phaser.Sprite.call(this, game, x, y, '');
     game.groups.obstacles.add(this);
 
-    this.distance = 260;
+    this.distance = 290;
 
     this.topPiece = game.add.sprite(this.x, this.y, 'atlas', 'trap_top');
     game.physics.box2d.enable(this.topPiece);

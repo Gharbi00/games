@@ -198,29 +198,23 @@ Plane.prototype.revivePlayer = function (currentScore) {
         return;
     }
 
-    // COMPLETE RESET APPROACH
     game.paused = false;
     
-    // Stop everything
     game.tweens.removeFrom(this);
     
-    // Reset plane completely
-    this.revive(); // Phaser's built-in revive
-    this.health = 2;
-    game.heartsCount = 2;
+    this.revive(); 
+    this.health = 1;
+    game.heartsCount = 1;
     this.alive = true;
     this.alpha = 1;
     this.y = game.world.centerY;
     this.x = 200;
     this.visible = true;
     
-    // Reset animation
     this.animations.play('idle', 15, true);
 
-    // FORCE GUI RECREATION (if other methods fail)
     var savedScore = currentScore || (game.gui ? game.gui.score : 0);
     
-    // Destroy old GUI completely
     if (game.gui) {
         if (game.gui.hearts) {
             game.gui.hearts.forEach(function(heart) {
@@ -235,20 +229,17 @@ Plane.prototype.revivePlayer = function (currentScore) {
         }
     }
     
-    // Create fresh GUI
-    game.gui = new GUI(savedScore, 2);
+    game.gui = new GUI(savedScore, 1);
     
     // Clear enemies
     if (game.groups.birds) game.groups.birds.removeAll(true);
     if (game.groups.coins) game.groups.coins.removeAll(true);
     if (game.groups.powerups) game.groups.powerups.removeAll(true);
 
-    // SIMPLE INVINCIBILITY - Use the exact same logic as getHit but extended
     this.invincible = true;
     
-    // Use the same blink pattern as getHit but repeat it for 3 seconds
     var blinkCount = 0;
-    var maxBlinks = 5; // 5 blinks over 3 seconds
+    var maxBlinks = 5; 
     
     function doBlink() {
         if (blinkCount >= maxBlinks) {
